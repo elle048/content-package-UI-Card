@@ -1,0 +1,82 @@
+{
+    "_version": "1.14.0",
+    "sap.app": {
+        "id": "ns.test_products_by_category_card",
+        "type": "card",
+        "title": "Products by Category Card",
+        "subTitle": "UI5 Integration Card of Type Table",
+        "applicationVersion": {
+            "version": "1.0.0"
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": {
+            "desktop": true,
+            "phone": true,
+            "tablet": true
+        },
+        "icons": {
+            "icon": "sap-icon://table-view"
+        }
+    },
+    "sap.card": {
+        "type": "Object",
+        "data": {
+            "request": {
+                "url": "{{destinations.test}}/odata/v4/catalog/Projects"
+            },
+            "path": "/value/0"
+        },
+        "header": {
+            "title": "Project Status Summary",
+            "subTitle": "",
+            "icon": {
+                "src": "sap-icon://table-view"
+            }
+        },
+        "content": {
+            "groups": [
+                {
+                    "items": [
+                        {
+                            "icon": {
+                                "src": "sap-icon://SAP-icons-TNT/string"
+                            },
+                            "label": "ID",
+                            "value": "{ProjectID}"
+                        },
+                        {
+                            "icon": {
+                                "src": "sap-icon://hint"
+                            },
+                            "label": "Status",
+                            "value": "{Status}"
+                        },
+                        {
+                            "label": "Description",
+                            "value": "{ProjectDescription}",
+                            "icon": {
+                                "src": "sap-icon://form"
+                            }
+                        }
+                    ],
+                    "title": "Project Details"
+                }
+            ]
+        },
+        "maxItems": 5,
+        "configuration": {
+            "destinations": {
+                "test": {
+                    "name": "test_Cards_dest"
+                }
+            }
+        },
+        "designtime": "sap/ui/integration/designtime/cardEditor/ConfigurationTemplate"
+    },
+    "designtime": "sap/ui/integration/designtime/cardEditor/ConfigurationTemplate",
+    "sap.platform.mobilecards": {
+        "compatible": false
+    }
+}

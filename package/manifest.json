@@ -1,0 +1,203 @@
+{
+	"sap.package": {
+		"id": "ns.cp_erp",
+		"packageVersion": {
+			"version": "1.0.6",
+			"upgradeNotification": "all"
+		},
+		"i18n": "i18n/i18n.properties",
+		"icon": "sap-icon://accept",
+		"title": "{{PACKAGE_TITLE}}",
+		"subTitle": "{{PACKAGE_SUBTITLE}}",
+		"shortTitle": "{{PACKAGE_SHORTTITLE}}",
+		"info": "{{PACKAGE_INFO}}",
+		"description": "{{PACKAGE_DESCRIPTION}}",
+		"tags": {
+			"keywords": []
+		},
+		"vendor": {
+			"id": "",
+			"name": "",
+			"url": ""
+		},
+		"products": "",
+		"categories": "",
+		"scope": "external",
+		"license": {
+			"text": "",
+			"url": ""
+		},
+		"homepage": {
+			"text": "",
+			"url": ""
+		},
+		"support": {
+			"url": ""
+		},
+		"contents": [
+			{
+				"manifest": {
+					"_version": "1.27.0",
+					"_generator": "cpkg-project-template",
+					"sap.artifact": {
+						"id": "ns.test_products_by_category_card",
+						"type": "card",
+						"title": "Products by Category Card",
+						"subTitle": "UI5 Integration Card of Type Table",
+						"artifactVersion": {
+							"version": "1.0.0"
+						}
+					}
+				},
+				"baseURL": "artifacts/card-sample"
+			}
+		],
+		"documentation": {
+			"url": ""
+		},
+		"consumption": [],
+		"dependencies": {
+			"products": [],
+			"services": []
+		},
+		"destinations": [],
+		"cdmEntities": [
+			{
+				"_version": "3.2.0",
+				"identification": {
+					"id": "ns.cp_erp_ns.mycontentpackage.sm",
+					"title": "ContentPackageRole",
+					"entityType": "role"
+				},
+				"payload": {
+					"apps": [
+						{
+							"id": "ns.test_products_by_category_card.app"
+						}
+					]
+				},
+				"texts": [
+					{
+						"locale": "",
+						"textDictionary": {}
+					},
+					{
+						"locale": "en",
+						"textDictionary": {}
+					}
+				]
+			},
+			{
+				"_version": "3.2.0",
+				"identification": {
+					"id": "ns.test_products_by_category_card.app",
+					"title": "Products by Category Card",
+					"entityType": "businessapp",
+					"description": "{{description}}"
+				},
+				"payload": {
+					"visualizations": {
+						"ns.test_products_by_category_card.viz": {
+							"vizType": "sap.card",
+							"vizConfig": {
+								"_version": "1.14.0",
+								"sap.app": {
+									"id": "ns.test_products_by_category_card",
+									"type": "card",
+									"title": "Products by Category Card",
+									"subTitle": "UI5 Integration Card of Type Table",
+									"applicationVersion": {
+										"version": "1.0.0"
+									}
+								},
+								"sap.ui": {
+									"technology": "UI5",
+									"deviceTypes": {
+										"desktop": true,
+										"phone": true,
+										"tablet": true
+									},
+									"icons": {
+										"icon": "sap-icon://table-view"
+									}
+								},
+								"sap.card": {
+									"type": "Object",
+									"data": {
+										"request": {
+											"url": "{{destinations.test}}/odata/v4/catalog/Projects"
+										},
+										"path": "/value/0"
+									},
+									"header": {
+										"title": "Project Status Summary",
+										"subTitle": "",
+										"icon": {
+											"src": "sap-icon://table-view"
+										}
+									},
+									"content": {
+										"groups": [
+											{
+												"items": [
+													{
+														"icon": {
+															"src": "sap-icon://SAP-icons-TNT/string"
+														},
+														"label": "ID",
+														"value": "{ProjectID}"
+													},
+													{
+														"icon": {
+															"src": "sap-icon://hint"
+														},
+														"label": "Status",
+														"value": "{Status}"
+													},
+													{
+														"label": "Description",
+														"value": "{ProjectDescription}",
+														"icon": {
+															"src": "sap-icon://form"
+														}
+													}
+												],
+												"title": "Project Details"
+											}
+										]
+									},
+									"maxItems": 5,
+									"configuration": {
+										"destinations": {
+											"test": {
+												"name": "test_Cards_dest"
+											}
+										}
+									},
+									"designtime": "sap/ui/integration/designtime/cardEditor/ConfigurationTemplate"
+								},
+								"designtime": "sap/ui/integration/designtime/cardEditor/ConfigurationTemplate",
+								"sap.platform.mobilecards": {
+									"compatible": false
+								}
+							},
+							"vizResources": {
+								"artifactId": "ns.test_products_by_category_card"
+							}
+						}
+					}
+				},
+				"texts": [
+					{
+						"locale": "",
+						"textDictionary": {}
+					},
+					{
+						"locale": "en",
+						"textDictionary": {}
+					}
+				]
+			}
+		]
+	}
+}
